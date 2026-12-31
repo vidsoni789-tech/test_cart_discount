@@ -25,12 +25,12 @@ def calculate_total(
     # BUG 1: Percentage is not converted into decimal.
     discounted_total = apply_discount(
         subtotal,
-        discount_percent
+        discount_percent / 100
     )
 
     # BUG 2: Tax should be applied after discount.
     total = apply_tax(
-        subtotal,
+        discounted_total,
         tax_rate
     )
 
